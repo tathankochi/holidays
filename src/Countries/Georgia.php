@@ -18,7 +18,7 @@ class Georgia extends Country
 
     protected function allHolidays(int $year): array
     {
-        return array_merge([
+        $holidays = [
             Holiday::national('ახალი წელი', "{$year}-01-01"),
             Holiday::national('ახალი წლის სადღესასწაულო დღე', "{$year}-01-02"),
             Holiday::national('შობა', "{$year}-01-07"),
@@ -28,12 +28,17 @@ class Georgia extends Country
             Holiday::national('ერთიანობის დღე', "{$year}-04-09"),
             Holiday::national('გამარჯვების დღე', "{$year}-05-09"),
             Holiday::national('წმ. ანდრია პირველწოდებულის ხსენების დღე', "{$year}-05-12"),
-            Holiday::national('ოჯახის სიწმინდის დღე', "{$year}-05-17"),
             Holiday::national('დამოუკიდებლობის დღე', "{$year}-05-26"),
             Holiday::national('მარიამობა', "{$year}-08-28"),
             Holiday::national('სვეტიცხოვლობა', "{$year}-10-14"),
             Holiday::national('გიორგობა', "{$year}-11-23"),
-        ], $this->variableHolidays($year));
+        ];
+
+        if ($year >= 2024) {
+            $holidays[] = Holiday::national('ოჯახის სიწმინდის დღე', "{$year}-05-17");
+        }
+
+        return array_merge($holidays, $this->variableHolidays($year));
     }
 
     /** @return array<Holiday> */

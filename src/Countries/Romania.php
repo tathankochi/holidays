@@ -13,11 +13,9 @@ class Romania extends Country
 
     protected function allHolidays(int $year): array
     {
-        return array_merge([
+        $holidays = [
             Holiday::national('Anul Nou', "{$year}-01-01"),
             Holiday::national('A doua zi de Anul Nou', "{$year}-01-02"),
-            Holiday::national('Bobotează', "{$year}-01-06"),
-            Holiday::national('Sfântul Ion', "{$year}-01-07"),
             Holiday::national('Ziua Unirii Principatelor Române', "{$year}-01-24"),
             Holiday::national('Ziua Muncii', "{$year}-05-01"),
             Holiday::national('Ziua Copilului', "{$year}-06-01"),
@@ -26,7 +24,14 @@ class Romania extends Country
             Holiday::national('Ziua Națională', "{$year}-12-01"),
             Holiday::national('Crăciunul', "{$year}-12-25"),
             Holiday::national('A doua zi de Crăciun', "{$year}-12-26"),
-        ], $this->variableHolidays($year));
+        ];
+
+        if ($year >= 2024) {
+            $holidays[] = Holiday::national('Bobotează', "{$year}-01-06");
+            $holidays[] = Holiday::national('Sfântul Ion', "{$year}-01-07");
+        }
+
+        return array_merge($holidays, $this->variableHolidays($year));
     }
 
     /** @return array<Holiday> */

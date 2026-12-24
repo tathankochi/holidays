@@ -13,16 +13,21 @@ class Luxembourg extends Country
 
     protected function allHolidays(int $year): array
     {
-        return array_merge([
+        $holidays = [
             Holiday::national('Neijoerschdag', "{$year}-01-01"),
             Holiday::national('Dag vun der Aarbecht', "{$year}-05-01"),
-            Holiday::national('Europadag', "{$year}-05-09"),
             Holiday::national('Nationalfeierdag', "{$year}-06-23"),
             Holiday::national('Mariä Himmelfahrt', "{$year}-08-15"),
             Holiday::national('Allerhellgen', "{$year}-11-01"),
             Holiday::national('Chrëschtdag', "{$year}-12-25"),
             Holiday::national('Stiefesdag', "{$year}-12-26"),
-        ], $this->variableHolidays($year));
+        ];
+
+        if ($year >= 2019) {
+            $holidays[] = Holiday::national('Europadag', "{$year}-05-09");
+        }
+
+        return array_merge($holidays, $this->variableHolidays($year));
     }
 
     /** @return array<Holiday> */

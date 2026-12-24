@@ -13,7 +13,7 @@ class Lithuania extends Country
 
     protected function allHolidays(int $year): array
     {
-        return array_merge([
+        $holidays = [
             Holiday::national('Naujieji metai', "{$year}-01-01"),
             Holiday::national('Lietuvos valstybės atkūrimo diena', "{$year}-02-16"),
             Holiday::national('Nepriklausomybės atkūrimo diena', "{$year}-03-11"),
@@ -22,11 +22,16 @@ class Lithuania extends Country
             Holiday::national('Karaliaus Mindaugo karūnavimo diena', "{$year}-07-06"),
             Holiday::national('Žolinė', "{$year}-08-15"),
             Holiday::national('Visų šventųjų diena', "{$year}-11-01"),
-            Holiday::national('Vėlinės', "{$year}-11-02"),
             Holiday::national('Šv. Kūčios', "{$year}-12-24"),
             Holiday::national('Šv. Kalėdos', "{$year}-12-25"),
             Holiday::national('Šv. Kalėdų antroji diena', "{$year}-12-26"),
-        ], $this->variableHolidays($year));
+        ];
+
+        if ($year >= 2020) {
+            $holidays[] = Holiday::national('Vėlinės', "{$year}-11-02");
+        }
+
+        return array_merge($holidays, $this->variableHolidays($year));
     }
 
     /** @return array<Holiday> */

@@ -16,3 +16,8 @@ it('can calculate luxembourgish holidays', function () {
 
     expect(formatDates($holidays))->toMatchSnapshot();
 });
+
+it('has europe day as a holiday since 2019', function () {
+    expect(Holidays::for(country: 'lu', year: 2018)->isHoliday('2018-05-09'))->toBeFalse();
+    expect(Holidays::for(country: 'lu', year: 2019)->isHoliday('2019-05-09'))->toBeTrue();
+});

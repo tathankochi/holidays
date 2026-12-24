@@ -16,3 +16,8 @@ it('can calculate lithuanian holidays', function () {
 
     expect(formatDates($holidays))->toMatchSnapshot();
 });
+
+it('has all souls day as a holiday since 2020', function () {
+    expect(Holidays::for(country: 'lt', year: 2019)->isHoliday('2019-11-02'))->toBeFalse();
+    expect(Holidays::for(country: 'lt', year: 2020)->isHoliday('2020-11-02'))->toBeTrue();
+});
